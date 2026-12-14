@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17162c"><meta name="description" content="Restore a pattern by flipping neighboring tiles. Share a board and compare moves."><link rel="canonical" href="https://coldstartkits.github.io/circuit-pairs/">
+<html lang="en"><head>
+<script data-goatcounter="https://coldstartkits.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17162c"><meta name="description" content="Restore a pattern by flipping neighboring tiles. Share a board and compare moves."><link rel="canonical" href="https://coldstartkits.github.io/circuit-pairs/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cold Start">
 <meta property="og:title" content="Circuit Pairs">
@@ -59,4 +61,4 @@ function choose(i){if(solved)return;if(pick===i){pick=-1;$('status').textContent
 $('next').onclick=()=>{if(solved&&!finished){stage++;load();$('board').firstElementChild.focus({preventScroll:true});}};$('reset').onclick=()=>{if(total+moves&&!finished&&!window.confirm('Restart the full run and discard its current moves?'))return;setSeed(seed);};$('new').onclick=()=>{if(total+moves&&!finished&&!window.confirm('Leave this unfinished run and start a new one?'))return;setSeed(randomSeed());};
 $('share').onclick=async()=>{const u=new URL(location.href);u.search='';u.searchParams.set('run',code());const text=`Circuit Pairs #${code()}${finished?`: ${total} moves across ${boards.length} boards. Can you beat it?`:' · try the same five boards.'}\n${u.href}`;try{if(navigator.share){await navigator.share({text});return;}if(navigator.clipboard){await navigator.clipboard.writeText(text);$('status').textContent='Challenge link copied.';return;}}catch(e){if(e.name==='AbortError')return;}let box=document.querySelector('textarea');if(!box){box=document.createElement('textarea');box.readOnly=true;box.setAttribute('aria-label','Challenge link to copy');$('status').after(box);}box.value=text;box.focus();box.select();};
 setSeed(getSeed());
-</script><script data-goatcounter="https://coldstartkits.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
+</script></body></html>
